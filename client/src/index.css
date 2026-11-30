@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Forcing a dark space theme by default */
+    --background: 226 45% 6%;
+    --foreground: 210 40% 98%;
+    
+    --card: 224 41% 9%;
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 224 41% 9%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 252 87% 67%; /* Vibrant Violet */
+    --primary-foreground: 210 40% 98%;
+    
+    --secondary: 220 38% 15%; /* Deep Blue-Gray */
+    --secondary-foreground: 210 40% 98%;
+    
+    --muted: 220 38% 15%;
+    --muted-foreground: 215 20.2% 65.1%;
+    
+    --accent: 199 89% 48%; /* Neon Blue */
+    --accent-foreground: 210 40% 98%;
+    
+    --destructive: 350 89% 60%; /* Neon Red/Pink */
+    --destructive-foreground: 210 40% 98%;
+
+    --warning: 35 92% 60%; /* Amber */
+    --warning-foreground: 210 40% 98%;
+
+    --safe: 150 80% 40%; /* Emerald/Neon Green */
+    --safe-foreground: 210 40% 98%;
+    
+    --border: 220 38% 18%;
+    --input: 220 38% 15%;
+    --ring: 252 87% 67%;
+    
+    --radius: 0.75rem;
+
+    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-display: 'Space Grotesk', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-primary-foreground;
+    font-family: var(--font-sans);
+    /* Subtle space background pattern */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(124, 58, 237, 0.08), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(14, 165, 233, 0.08), transparent 25%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply tracking-tight;
+  }
+}
+
+/* Custom Scanning Animation */
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar {
+  animation: radar-spin 3s linear infinite;
+}
+
+.radar-sweep {
+  background: conic-gradient(from 0deg, transparent 70%, rgba(124, 58, 237, 0.4) 100%);
+  border-radius: 50%;
+}
+
+/* Star twinkle effect */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+.star {
+  animation: twinkle var(--duration, 3s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
