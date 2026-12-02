@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { spaceObjects, type InsertSpaceObject, type SpaceObject } from "@shared/schema";
+import { spaceObjects, type InsertSpaceObject, type SpaceObject } from "../shared/schema";
 import { eq, and, sql, ilike } from "drizzle-orm";
 import fs from "fs";
 import path from "path";
@@ -136,14 +136,12 @@ export async function seedDatabase() {
 
     const toInsert: InsertSpaceObject[] = [];
     
-    let assetDir = path.join(process.cwd(), 'attached_assets');
-    if (!fs.existsSync(assetDir) && typeof import.meta.dirname !== 'undefined') {
-      assetDir = path.join(import.meta.dirname, '..', 'attached_assets');
-    }
-    if (!fs.existsSync(assetDir)) {
-      assetDir = path.resolve(__dirname || process.cwd(), '..', 'attached_assets');
-    }
-    if (fs.existsSync(assetDir)) {
+    const candidates = [
+      path.join(process.cwd(), "attached_assets"),
+      ...(typeof __dirname !== "undefined" ? [path.resolve(__dirname, "..", "attached_assets")] : []),
+    ];
+    const assetDir = candidates.find((dir) => fs.existsSync(dir));
+    if (assetDir) {
       const files = fs.readdirSync(assetDir);
       for (const file of files) {
         if (file.endsWith('.txt')) {

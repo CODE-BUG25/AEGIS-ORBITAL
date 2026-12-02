@@ -59,6 +59,24 @@ async function buildAll() {
     external: externals,
     logLevel: "info",
   });
+
+  console.log("building vercel api...");
+  await esbuild({
+    entryPoints: ["server/vercel.ts"],
+    platform: "node",
+    bundle: true,
+    format: "cjs",
+    outfile: "api/index.cjs",
+    define: {
+      "process.env.NODE_ENV": '"production"',
+    },
+    minify: true,
+    external: allDeps,
+    footer: {
+      js: "if (module.exports && typeof module.exports.default === 'function') { const fn = module.exports.default; module.exports = Object.assign(fn, module.exports); }",
+    },
+    logLevel: "info",
+  });
 }
 
 buildAll().catch((err) => {
